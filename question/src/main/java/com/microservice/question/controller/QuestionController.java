@@ -18,15 +18,15 @@ public class QuestionController {
     @Autowired
     private QuestionService questionService;
 
-    //All Questions
+    // All Questions — correctAnswer stripped; gateway additionally restricts to TEACHER
     @GetMapping("/allQuestions")
-    public ResponseEntity<List<Question>> allQuestions() {
+    public ResponseEntity<List<QuestionDto>> allQuestions() {
         return ResponseEntity.ok(questionService.getAllQuestions());
     }
 
-    //Only for Specific category
+    // Only for Specific category — correctAnswer stripped; gateway additionally restricts to TEACHER
     @GetMapping("/category/{category}")
-    public ResponseEntity<List<Question>> getQuestionsByCategory(@PathVariable String category) {
+    public ResponseEntity<List<QuestionDto>> getQuestionsByCategory(@PathVariable String category) {
         return ResponseEntity.ok(questionService.getQuestionsByCategory(category));
     }
 

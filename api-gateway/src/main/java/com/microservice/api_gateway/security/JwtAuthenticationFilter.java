@@ -67,7 +67,8 @@ public class JwtAuthenticationFilter implements GlobalFilter, Ordered {
                 return exchange.getResponse().setComplete();
             }
 
-            if ((path.startsWith("/question/add") || path.startsWith("/question/createQuizWithQuestions")) && !"TEACHER".equals(role)) {
+            if ((path.startsWith("/question/add") || path.startsWith("/question/createQuizWithQuestions")
+                    || path.startsWith("/question/allQuestions") || path.startsWith("/question/category/")) && !"TEACHER".equals(role)) {
                 exchange.getResponse().setStatusCode(HttpStatus.FORBIDDEN);
                 return exchange.getResponse().setComplete();
             }

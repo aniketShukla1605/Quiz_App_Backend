@@ -24,24 +24,39 @@ public class QuestionService {
     @Autowired
     private QuestionRepo questionRepo;
 
-    //All Questions
+    //All Questions — returns safe DTO without correctAnswer
     @Cacheable(value = "allQuestions")
-    public List<Question> getAllQuestions() {
+    public List<QuestionDto> getAllQuestions() {
         try {
-            return questionRepo.findAll();
+            return questionRepo.findAll().stream()
+                    .map(this::toDto)
+                    .collect(Collectors.toList());
         } catch (Exception e) {
             return new ArrayList<>();
         }
     }
 
-    //Specific Category of Questions
+    //Specific Category of Questions — returns safe DTO without correctAnswer
     @Cacheable(value = "questionsByCategory", key = "#category")
-    public List<Question> getQuestionsByCategory(String category) {
+    public List<QuestionDto> getQuestionsByCategory(String category) {
         try {
-            return questionRepo.findByCategory(category);
+            return questionRepo.findByCategory(category).stream()
+                    .map(this::toDto)
+                    .collect(Collectors.toList());
         } catch (Exception e) {
             return new ArrayList<>();
         }
+    }
+
+    private QuestionDto toDto(Question q) {
+        QuestionDto dto = new QuestionDto();
+        dto.setId(q.getId());
+        dto.setQuestionTitle(q.getQuestionTitle());
+        dto.setOptionA(q.getOptionA());
+        dto.setOptionB(q.getOptionB());
+        dto.setOptionC(q.getOptionC());
+        dto.setOptionD(q.getOptionD());
+        return dto;
     }
 
     //Add a question

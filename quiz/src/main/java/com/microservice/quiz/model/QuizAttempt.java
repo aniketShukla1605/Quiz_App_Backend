@@ -20,6 +20,9 @@ public class QuizAttempt {
     private int quizId;
     private UUID studentId;
 
+    @Version
+    private Long version;  // enables optimistic locking; prevents double-submission on concurrent requests
+
     @Enumerated(EnumType.STRING)
     private AttemptState state; //NOT_STARTED, IN_PROGRESS, SUBMITTED, GRADED
 
